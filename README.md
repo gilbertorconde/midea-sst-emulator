@@ -44,6 +44,17 @@ Midea AC dongles phone home to `module.appsmb.com:443` using a raw SST protocol 
 
 ### 1. Install on your server
 
+**Gentoo (ebuild provided):**
+
+```bash
+emerge app-misc/midea-sst-emulator
+systemctl enable --now midea-sst-emulator
+```
+
+The ebuild is in the [ha-bleeding-edge](https://github.com/tabascoz/ha-bleeding-edge) overlay under `app-misc/midea-sst-emulator`. It installs the emulator to `/usr/share/midea-sst-emulator/`, creates the state directory at `/var/lib/midea-sst-emulator/captures/`, and (with `USE=systemd`) installs and enables the systemd service.
+
+**Manual install:**
+
 ```bash
 sudo mkdir -p /var/lib/midea-sst-emulator/captures
 sudo cp sst_emulator.py /var/lib/midea-sst-emulator/
@@ -138,16 +149,6 @@ systemctl disable --now midea-sst-emulator
 - Protocol reverse-engineering: [mill1000/midea-msmart](https://github.com/mill1000/midea-msmart) issue #277 + firmware RE
 - Stock firmware dump: [sammothxc/midea-sk105-esphome](https://github.com/sammothxc/midea-sk105-esphome)
 - LAN protocol library: [msmart-ng](https://github.com/mill1000/midea-msmart) (Python)
-
-## Gentoo ebuild
-
-An ebuild is provided in the [ha-bleeding-edge](https://github.com/tabascoz/ha-bleeding-edge) overlay under `app-misc/midea-sst-emulator`. To install:
-
-```bash
-emerge app-misc/midea-sst-emulator
-```
-
-The ebuild installs the emulator to `/usr/share/midea-sst-emulator/`, creates the state directory at `/var/lib/midea-sst-emulator/captures/`, and (with `USE=systemd`) installs and enables the systemd service.
 
 ## Disclaimer
 
