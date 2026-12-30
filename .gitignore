@@ -1,0 +1,13 @@
+# Captured cloud responses (per device IP)
+captures/*/cloud_response.bin
+captures/*/ack_template.bin
+captures/*/session.log
+captures/*/*.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
