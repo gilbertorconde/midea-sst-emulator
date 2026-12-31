@@ -124,9 +124,13 @@ uci commit firewall
 ### 4. Capture each device
 
 The emulator captures a device automatically the first time it connects. The
-capture grows for as long as that connection stays open, and a longer capture
-means fewer reconnects later. Leave it running for 10 minutes or more, then
-restart the emulator: the devices reconnect and are served from their captures.
+capture grows for as long as that connection stays open. Leave it running for
+about 10 minutes, then restart the emulator: the devices reconnect and are served
+from their captures.
+
+It is normal for a device to hang up and log in again every 10-30 minutes. If one
+does so every minute, its capture probably contains answers to one-off status
+messages near the start: capture it again while the device is idle.
 
 To capture a device again, delete its `captures/<ip>/` directory and restart.
 

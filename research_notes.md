@@ -383,9 +383,27 @@ Both units blocked from the internet, each with a ~12 min capture (30 cloud fram
 | | Integrated board (:28443) | USB dongle (:443) |
 |---|---------------------------|-------------------|
 | Session length | 12 min 17 s, the whole capture | 3 min, then 10+ min |
-| End of capture | connection closed, new hello after 0.2 s | not reached yet |
+| End of capture | connection closed, new hello after 0.2 s | connection closed, new hello after 0.15 s |
 | Wi-Fi rejoins | none (lease renewals only) | none (lease renewals only) |
 | HA entity | available the whole time | available the whole time |
 
-A capture lasts about as long as it took to record, because the unit sets the pace with its
-40 s check-ins. Capturing for longer means fewer reconnects.
+### Overnight Results, 7 Units
+
+Six units with an integrated board and the USB dongle, all blocked from the internet, each
+with a capture of about an hour (114-133 cloud frames), for 12 hours of replay:
+
+| | Integrated boards (6 units) | USB dongle |
+|---|-----------------------------|------------|
+| Session length (median) | 13-26 min | 10 min |
+| Wi-Fi rejoins | none | 1 |
+| HA entity unavailable | never | once, for 16 s |
+
+- The dongle's single dropout is not new: it had about 3 of them per day, mostly ~16 s long,
+  while it was still connected to the real cloud.
+- Units usually hang up before the capture runs out, then log in again at once and stay
+  available. So a capture of an hour does not give longer sessions than one of 12 minutes.
+  The likely cause is status messages the unit sends at other moments than during the
+  capture, which shifts the answers after them.
+- One unit sent three such messages right after the login while it was being captured. In
+  replay it hung up and logged in again every minute, without dropping off Wi-Fi. Capturing
+  it again fixed that.
